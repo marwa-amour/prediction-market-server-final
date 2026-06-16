@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="prediction_market.server.entities.UserEntity" table="users">
+        <id name="id" column="id" type="int">
+            <generator class="identity"/>
+        </id>
+        <property name="creationDate" column="creation_date" type="java.util.Date"/>
+        <property name="modifyDate" column="modify_date" type="java.util.Date"/>
+        <property name="username" column="username" type="string" not-null="true"/>
+        <property name="email" column="email" type="string"/>
+        <property name="password" column="password" type="string"/>
+        <property name="roleType" column="role_type" type="string"/>
+        <property name="token" column="token" type="string"/>
+        <property name="reputationScore" column="reputation_score" type="java.lang.Integer"/>
+        <property name="walletBalance" column="wallet_balance" type="java.lang.Double"/>
+    </class>
+
+    <class name="prediction_market.server.entities.MarketEntity" table="markets">
+        <id name="id" column="id" type="int">
+            <generator class="identity"/>
+        </id>
+        <property name="creationDate" column="creation_date" type="java.util.Date"/>
+        <property name="modifyDate" column="modify_date" type="java.util.Date"/>
+        <property name="title" column="title" type="string"/>
+        <property name="description" column="description" type="string"/>
+        <property name="category" column="category" type="string"/>
+        <property name="tradingCloseDate" column="trading_close_date" type="java.util.Date"/>
+        <property name="resolutionDate" column="resolution_date" type="java.util.Date"/>
+        <property name="resolutionSource" column="resolution_source" type="string"/>
+        <property name="status" column="status" type="string"/>
+        <property name="liquidity" column="liquidity" type="java.lang.Double"/>
+        <many-to-one
+                name="resolvedOutcome"
+                column="resolved_outcome_id"
+                class="prediction_market.server.entities.OutcomeEntity"/>
+    </class>
+
+    <class name="prediction_market.server.entities.OutcomeEntity" table="outcomes">
+        <id name="id" column="id" type="int">
+            <generator class="identity"/>
+        </id>
+        <property name="creationDate" column="creation_date" type="java.util.Date"/>
+        <property name="modifyDate" column="modify_date" type="java.util.Date"/>
+        <many-to-one
+                name="marketEntity"
+                column="market_id"
+                class="prediction_market.server.entities.MarketEntity"/>
+        <property name="name" column="name" type="string"/>
+        <property name="currentPrice" column="current_price" type="java.lang.Double"/>
+        <property name="totalUnits" column="total_units" type="java.lang.Double"/>
+    </class>
+
+    <class name="prediction_market.server.entities.TradeEntity" table="trades">
+        <id name="id" column="id" type="int">
+            <generator class="identity"/>
+        </id>
+        <property name="creationDate" column="creation_date" type="java.util.Date"/>
+        <property name="modifyDate" column="modify_date" type="java.util.Date"/>
+        <many-to-one
+                name="userEntity"
+                column="user_id"
+                class="prediction_market.server.entities.UserEntity"/>
+        <many-to-one
+                name="marketEntity"
+                column="market_id"
+                class="prediction_market.server.entities.MarketEntity"/>
+        <many-to-one
+                name="outcomeEntity"
+                column="outcome_id"
+                class="prediction_market.server.entities.OutcomeEntity"/>
+        <property name="tradeType" column="trade_type" type="string"/>
+        <property name="quantity" column="quantity" type="java.lang.Double"/>
+        <property name="pricePerUnit" column="price_per_unit" type="java.lang.Double"/>
+        <property name="totalCost" column="total_cost" type="java.lang.Double"/>
+        <property name="walletBalanceAfter" column="wallet_balance_after" type="java.lang.Double"/>
+    </class>
+
+    <class name="prediction_market.server.entities.PositionEntity" table="positions">
+        <id name="id" column="id" type="int">
+            <generator class="identity"/>
+        </id>
+        <property name="creationDate" column="creation_date" type="java.util.Date"/>
+        <property name="modifyDate" column="modify_date" type="java.util.Date"/>
+        <many-to-one
+                name="userEntity"
+                column="user_id"
+                class="prediction_market.server.entities.UserEntity"/>
+        <many-to-one
+                name="marketEntity"
+                column="market_id"
+                class="prediction_market.server.entities.MarketEntity"/>
+        <many-to-one
+                name="outcomeEntity"
+                column="outcome_id"
+                class="prediction_market.server.entities.OutcomeEntity"/>
+        <property name="quantity" column="quantity" type="java.lang.Double"/>
+        <property name="averagePrice" column="average_price" type="java.lang.Double"/>
+    </class>
+
+    <class name="prediction_market.server.entities.WalletMovementEntity" table="wallet_movements">
+        <id name="id" column="id" type="int">
+            <generator class="identity"/>
+        </id>
+        <property name="creationDate" column="creation_date" type="java.util.Date"/>
+        <property name="modifyDate" column="modify_date" type="java.util.Date"/>
+        <many-to-one
+                name="userEntity"
+                column="user_id"
+                class="prediction_market.server.entities.UserEntity"/>
+        <property name="movementType" column="movement_type" type="string"/>
+        <property name="amount" column="amount" type="java.lang.Double"/>
+        <property name="balanceAfter" column="balance_after" type="java.lang.Double"/>
+        <property name="description" column="description" type="string"/>
+    </class>
+
+    <class name="prediction_market.server.entities.PriceHistoryEntity" table="price_history">
+        <id name="id" column="id" type="int">
+            <generator class="identity"/>
+        </id>
+        <property name="creationDate" column="creation_date" type="java.util.Date"/>
+        <property name="modifyDate" column="modify_date" type="java.util.Date"/>
+        <many-to-one
+                name="marketEntity"
+                column="market_id"
+                class="prediction_market.server.entities.MarketEntity"/>
+        <many-to-one
+                name="outcomeEntity"
+                column="outcome_id"
+                class="prediction_market.server.entities.OutcomeEntity"/>
+        <property name="price" column="price" type="java.lang.Double"/>
+        <property name="eventType" column="event_type" type="string"/>
+    </class>
+</hibernate-mapping>
