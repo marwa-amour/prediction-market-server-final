@@ -274,3 +274,111 @@ GET https://prediction-market-server-final-0ysv.onrender.com/get-open-markets
 GET https://prediction-market-server-final-0ysv.onrender.com/me
 GET https://prediction-market-server-final-0ysv.onrender.com/get-ai-market-suggestions
 ```
+
+## תקציר בעברית
+
+שרת Spring Boot עבור מערכת שוק תחזיות. המערכת משתמשת בנקודות וירטואליות בלבד, ולא בכסף אמיתי.
+
+השרת אחראי על:
+
+- התחברות והרשמה של משתמשים.
+- ניהול session באמצעות cookie.
+- יצירת משתמשים לדוגמה כאשר בסיס הנתונים ריק.
+- החזרת רשימת שווקים פתוחים.
+- קנייה ומכירה של יחידות תשובה.
+- עדכון יתרת המשתמש.
+- שמירת פוזיציות והיסטוריית עסקאות.
+- שמירת היסטוריית מחירים.
+- ניהול שווקים על ידי admin.
+- סגירת שוק ובחירת תשובה זוכה.
+- יצירת הצעות AI לאישור מנהל.
+- תשלום וירטואלי למשתמשים שבחרו בתשובה הזוכה.
+
+### קישורים
+
+```text
+אתר:
+https://prediction-market-client-final-gh20.onrender.com
+
+שרת:
+https://prediction-market-server-final-0ysv.onrender.com
+
+GitHub צד לקוח:
+https://github.com/marwa-amour/prediction-market-client-final
+
+GitHub צד שרת:
+https://github.com/marwa-amour/prediction-market-server-final
+```
+
+### משתמשים לבדיקה
+
+```text
+מנהל:
+username: admin
+password: 1234
+role: ADMIN
+```
+
+```text
+משתמש רגיל:
+username: user
+password: 1234
+role: USER
+```
+
+### טבלאות מרכזיות
+
+```text
+users
+markets
+outcomes
+positions
+trades
+wallet_movements
+price_history
+```
+
+הקשרים העיקריים:
+
+```text
+market -> outcomes
+user -> positions
+user -> trades
+user -> wallet movements
+position -> market + outcome
+trade -> market + outcome + user
+price history -> market + outcome
+```
+
+### בסיס נתונים ו־Production
+
+השרת מחובר ל־MySQL בענן דרך משתני סביבה ב־Render. GitHub שומר את הקוד בלבד, והנתונים עצמם נשמרים בבסיס הנתונים בענן.
+
+משתני סביבה חשובים:
+
+```text
+PORT=8086
+DB_SCHEMA=defaultdb
+DB_HOST=your-mysql-host
+DB_PORT=3306
+DB_USERNAME=your-mysql-user
+DB_PASSWORD=your-mysql-password
+DB_SSL_MODE=REQUIRED
+CORS_ALLOWED_ORIGIN_PATTERNS=https://prediction-market-client-final-gh20.onrender.com
+COOKIE_SAME_SITE=None
+COOKIE_SECURE=true
+```
+
+אין לשמור סיסמת בסיס נתונים אמיתית בתוך GitHub.
+
+### הרצה מקומית
+
+```bash
+./mvnw spring-boot:run
+```
+
+כתובת ברירת מחדל:
+
+```text
+http://localhost:8086
+```
