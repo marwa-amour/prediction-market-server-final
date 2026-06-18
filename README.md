@@ -4,7 +4,7 @@ This server supports a virtual prediction market website. The system is used for
 
 Users receive virtual points. They can use those points to buy and sell units of possible outcomes in prediction markets.
 
-## Production Links
+## Live Links
 
 ```text
 Website:
@@ -226,15 +226,15 @@ DB_USERNAME=root
 DB_PASSWORD=your-local-mysql-password
 ```
 
-In production, these values should be configured as environment variables on the hosting platform.
+When the server is deployed, these values should be configured as environment variables on the hosting platform.
 
-## Production Setup
+## Deployment
 
-The server is ready to run in production from the packaged jar file or from the included `Dockerfile`.
+The server is ready to run from the packaged jar file or from the included `Dockerfile`.
 
 GitHub stores only the code. The real data should be stored in an external MySQL database service.
 
-Required production environment variables:
+Required environment variables:
 
 ```text
 PORT=8086
@@ -267,7 +267,7 @@ DB_PASSWORD=copy-from-aiven-password-field
 DB_SSL_MODE=REQUIRED
 ```
 
-Useful production checks:
+Useful checks:
 
 ```text
 GET https://prediction-market-server-final-0ysv.onrender.com/get-open-markets
@@ -350,7 +350,7 @@ trade -> market + outcome + user
 price history -> market + outcome
 ```
 
-### בסיס נתונים ו־Production
+### בסיס נתונים והעלאה לענן
 
 השרת מחובר ל־MySQL בענן דרך משתני סביבה ב־Render. GitHub שומר את הקוד בלבד, והנתונים עצמם נשמרים בבסיס הנתונים בענן.
 
