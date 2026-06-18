@@ -4,6 +4,22 @@ This server supports a virtual prediction market website. The system is used for
 
 Users receive virtual points. They can use those points to buy and sell units of possible outcomes in prediction markets.
 
+## Production Links
+
+```text
+Website:
+https://prediction-market-client-final-gh20.onrender.com
+
+Backend API:
+https://prediction-market-server-final-0ysv.onrender.com
+
+Client GitHub:
+https://github.com/marwa-amour/prediction-market-client-final
+
+Server GitHub:
+https://github.com/marwa-amour/prediction-market-server-final
+```
+
 ## Demo Users
 
 The server creates two demo users when the database is empty:
@@ -222,13 +238,13 @@ Required production environment variables:
 
 ```text
 PORT=8086
-DB_SCHEMA=prediction_market
+DB_SCHEMA=defaultdb
 DB_HOST=your-mysql-host
 DB_PORT=3306
 DB_USERNAME=your-mysql-user
 DB_PASSWORD=your-mysql-password
 DB_SSL_MODE=REQUIRED
-CORS_ALLOWED_ORIGIN_PATTERNS=https://your-frontend-url
+CORS_ALLOWED_ORIGIN_PATTERNS=https://prediction-market-client-final-gh20.onrender.com
 COOKIE_SAME_SITE=None
 COOKIE_SECURE=true
 ```
@@ -254,7 +270,7 @@ DB_SSL_MODE=REQUIRED
 Useful production checks:
 
 ```text
-GET https://your-backend-url/get-open-markets
-GET https://your-backend-url/me
-GET https://your-backend-url/get-ai-market-suggestions
+GET https://prediction-market-server-final-0ysv.onrender.com/get-open-markets
+GET https://prediction-market-server-final-0ysv.onrender.com/me
+GET https://prediction-market-server-final-0ysv.onrender.com/get-ai-market-suggestions
 ```
